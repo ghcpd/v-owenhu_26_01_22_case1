@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 238 75% 65%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 238 75% 55%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 238 75% 65%;
+    --radius: 0.5rem;
+    --glow-color: rgba(99, 102, 241, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar for gaming theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gaming-darker;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gaming-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gaming-glow;
+}
+
+/* Rarity glow effects */
+.rarity-common {
+  --glow-color: rgba(156, 163, 175, 0.3);
+}
+
+.rarity-uncommon {
+  --glow-color: rgba(34, 197, 94, 0.4);
+}
+
+.rarity-rare {
+  --glow-color: rgba(59, 130, 246, 0.5);
+}
+
+.rarity-epic {
+  --glow-color: rgba(168, 85, 247, 0.6);
+}
+
+.rarity-legendary {
+  --glow-color: rgba(245, 158, 11, 0.7);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Smooth transitions for expand/collapse */
+.expand-transition {
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  overflow: hidden;
+}
+
+/* Feed item hover effect */
+.feed-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px -10px var(--glow-color);
+}
+
+/* Markdown content styling */
+.markdown-content h1 {
+  @apply text-2xl font-bold mb-4 text-gaming-neon;
+}
+
+.markdown-content h2 {
+  @apply text-xl font-semibold mb-3 text-gaming-glow;
+}
+
+.markdown-content h3 {
+  @apply text-lg font-medium mb-2;
+}
+
+.markdown-content p {
+  @apply mb-4 leading-relaxed;
+}
+
+.markdown-content ul {
+  @apply list-disc list-inside mb-4 space-y-1;
+}
+
+.markdown-content ol {
+  @apply list-decimal list-inside mb-4 space-y-1;
+}
+
+.markdown-content code {
+  @apply bg-secondary px-2 py-0.5 rounded text-sm font-mono;
+}
+
+.markdown-content pre {
+  @apply bg-secondary p-4 rounded-lg mb-4 overflow-x-auto;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-gaming-accent pl-4 italic text-muted-foreground mb-4;
+}
+
+/* Search highlight */
+.search-highlight {
+  @apply bg-gaming-accent/30 text-gaming-neon px-0.5 rounded;
+}
+
+/* Mobile bottom nav */
+@media (max-width: 767px) {
+  .mobile-bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Desktop container */
+@media (min-width: 1024px) {
+  .desktop-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}

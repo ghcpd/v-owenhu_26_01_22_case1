@@ -1,0 +1,67 @@
+UI Specification: GameVault - Ultimate Equipment & Lore Database
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case
+GameVault: A comprehensive gaming encyclopedia and equipment management system. It serves as a central hub for players to discover item statistics, compare legendary gear, share optimal character builds, and manage virtual inventories across multiple game genres (RPGs, MMOs, etc.).
+
+2. Functional Requirements
+Implement the following 5 features:
+(1) Discovery Feed / Homepage (/) Display an infinite scroll feed with navigation tabs (Trending Items, New Gear, Meta Builds). Feed items should show the item/build title, a truncated description or stat summary, a high-quality item thumbnail, and community rating/comment counts.
+(2) Equipment Detail Page (/equipment/:id) Show a detailed equipment header with item name, rarity level (Common to Legendary), type (Weapon, Armor, Accessory), and action buttons (Add to Collection, Share Build). Display a community review list sortable by Rating or Date. Content should support rich text/Markdown for "Lore" and "Usage Guides" with a floating rating bar.
+(3) Search & Filter Page (/search?q=keyword) Provide deep filters (By Rarity, By Element, By Level Requirement, By Class) and sorting options (Highest Stats, Most Recent). Highlight matched keywords within the item names or descriptions in the search results.
+(4) Player Profile / Inventory Page (/profile/:username) Display a profile header with a custom banner, player avatar, bio, and gaming stats (Items Discovered, Top Builds Created, Community Reputation). Include content tabs for My Inventory, Saved Gear, Published Guides, and Followed Creators.
+(5) Global Functionality Implement an interactive rating system with upvote/downvote buttons (mutually exclusive states, clicking again removes the vote, requiring optimistic UI updates). Include a floating or modal "Build Creator" using a simple Markdown editor for writing equipment guides. Add a sticky top navbar with an integrated category menu and an expandable search bar on focus.
+
+3. Technical Requirements
+Programming language: TypeScript (React 18)
+Build Tool: Vite
+Styling: Tailwind CSS
+Icons: Lucide React
+Component Library: shadcn/ui (recommended)
+Package Manager: pnpm
+State Management: Zustand (for inventory state) or TanStack Query (for data fetching)
+Routing: React Router (required)
+Backend: None (mock data only)
+Persistence: None
+TypeScript settings: strict: true, no implicit any, usage of any is not allowed.
+UI Standards: The interface should be aesthetically pleasing (gaming-themed aesthetic), well-aligned, responsive, and maintain a clear visual hierarchy between stats and lore.
+
+4. Responsive Design Requirements
+Mobile (< 768px): Bottom navigation bar (Home, Database, Search, Profile), sidebars hidden or collapsed into a drawer, and a simplified icon-only rating bar.
+Desktop (> 1024px): Fixed width container (~1000px), two-column layout (70% main content / 30% item stats or trending list), and a floating "Back to Top" button.
+
+5. Mock Data Requirements
+Items/Equipment: At least 10 items (Weapons, Armor, Consumables) across different categories (Fantasy, Sci-Fi, Cyberpunk).
+Builds/Reviews: 3–5 detailed entries per item to demonstrate community feedback.
+Users: At least 5 profiles with different titles (e.g., "Grandmaster Crafter", "Theorycrafter").
+Comments: A two-level nested structure for community discussions on equipment efficacy.
+Data Integrity: All structures must be strongly typed (e.g., type Rarity = 'Common' | 'Epic' | 'Legendary').
+
+6. Startup Script
+Generate a start.bat file for Windows:
+
+    @echo off
+    echo Installing dependencies via pnpm...
+    call pnpm install
+    echo Launching GameVault Development Server...
+    start "" "http://localhost:5173"
+    pnpm dev
+
+7. Documentation
+Generate a README.md file containing:
+Project Overview: Focus on the game database and equipment management use case.
+Feature Implementation: Explanation of the "Optimistic Rating Update" and the "Dynamic Equipment Filtering" logic.
+Instructions: How to run start.bat and verify the UI.
+Environment: Mention requirements (Node.js 18+ and pnpm).
+
+8. Additional Requirements
+Code must be clean, using intuitive naming (e.g., EquipmentCard, RarityBadge, useInventoryStore).
+Include comments for complex logic, such as attribute calculation or state transitions.
+Follow a modular project structure (e.g., src/features/database, src/features/profile).
+
+9. Success Criteria
+✅ Feed tab switching filters items correctly without page refresh.
+✅ "Read More" on equipment lore expands smoothly with CSS transitions.
+✅ Vote/Rating state updates instantly in the UI (Optimistic UI).
+✅ Desktop layout is centered and dual-column; Mobile displays the functional bottom-nav.
+✅ The search bar provides instant filtering suggestions as the user types.
