@@ -1,0 +1,178 @@
+**Role & Objective**
+You are a senior frontend engineer. Generate a complete UI case sample for GameVault, a comprehensive gaming encyclopedia and equipment management system that serves as a central hub for players to discover item statistics, compare legendary gear, share optimal character builds, and manage virtual inventories across multiple game genres (RPGs, MMOs, etc.).
+
+**Functional Requirements**
+Implement the following 5 features:
+
+1. Discovery Feed / Homepage (/)
+   - Display an infinite scroll feed with navigation tabs (Trending Items, New Gear, Meta Builds)
+   - Feed items must show: item/build title, truncated description or stat summary, high-quality item thumbnail, community rating/comment counts
+
+2. Equipment Detail Page (/equipment/:id)
+   - Show detailed equipment header with: item name, rarity level (Common to Legendary), type (Weapon, Armor, Accessory), action buttons (Add to Collection, Share Build)
+   - Display community review list sortable by Rating or Date
+   - Support rich text/Markdown for "Lore" and "Usage Guides"
+   - Include a floating rating bar
+
+3. Search & Filter Page (/search?q=keyword)
+   - Provide deep filters: By Rarity, By Element, By Level Requirement, By Class
+   - Sorting options: Highest Stats, Most Recent
+   - Highlight matched keywords within item names or descriptions in search results
+
+4. Player Profile / Inventory Page (/profile/:username)
+   - Display profile header with: custom banner, player avatar, bio, gaming stats (Items Discovered, Top Builds Created, Community Reputation)
+   - Include content tabs for: My Inventory, Saved Gear, Published Guides, Followed Creators
+
+5. Global Functionality
+   - Implement interactive rating system with upvote/downvote buttons (mutually exclusive states, clicking again removes the vote, requiring optimistic UI updates)
+   - Include floating or modal "Build Creator" using simple Markdown editor for writing equipment guides
+   - Add sticky top navbar with integrated category menu and expandable search bar on focus
+   - **CRITICAL**: The top-left logo/brand in the navbar must be clickable and navigate back to the homepage (/) when clicked
+
+**Technical Requirements**
+- Programming language: TypeScript (React 18)
+- Build Tool: Vite
+- Styling: Tailwind CSS
+- Icons: Lucide React
+- Component Library: shadcn/ui (recommended)
+- Package Manager: pnpm
+- State Management: Zustand (for inventory state) or TanStack Query (for data fetching)
+- Routing: React Router (required)
+- Backend: None (mock data only)
+- Persistence: None
+- TypeScript settings: strict: true, no implicit any, usage of any is not allowed
+- UI Standards: The interface must be aesthetically pleasing (gaming-themed aesthetic), well-aligned, responsive, and maintain clear visual hierarchy between stats and lore
+
+**Responsive Design Requirements**
+- Mobile (< 768px): Bottom navigation bar (Home, Database, Search, Profile), sidebars hidden or collapsed into drawer, simplified icon-only rating bar
+- Desktop (> 1024px): Fixed width container (~1000px), two-column layout (70% main content / 30% item stats or trending list), floating "Back to Top" button
+
+**Mock Data Requirements**
+- Items/Equipment: At least 10 items (Weapons, Armor, Consumables) across different categories (Fantasy, Sci-Fi, Cyberpunk)
+- Builds/Reviews: 3–5 detailed entries per item to demonstrate community feedback
+- Users: At least 5 profiles with different titles (e.g., "Grandmaster Crafter", "Theorycrafter")
+- Comments: Two-level nested structure for community discussions on equipment efficacy
+- Data Integrity: All structures must be strongly typed (e.g., type Rarity = 'Common' | 'Epic' | 'Legendary')
+
+**Step-by-Step Implementation**
+
+1. Project Initialization
+   - Create package.json with all required dependencies (React 18, TypeScript, Vite, Tailwind CSS, Lucide React, Zustand, TanStack Query, React Router, remark, remark-html, class-variance-authority, tailwind-merge, clsx, tailwindcss-animate)
+   - Configure tsconfig.json with strict mode enabled, no implicit any
+   - Set up Vite configuration for React
+   - Configure Tailwind CSS with gaming-themed color scheme and custom fonts
+   - Create PostCSS configuration
+
+2. Type Definitions
+   - Define strict TypeScript types in src/types.ts for: Rarity, EquipmentType, Element, Review, BuildGuide, EquipmentItem, UserProfile, VoteState
+   - Ensure all data structures use union types for enums (no string literals)
+
+3. Mock Data Creation
+   - Create src/data/items.ts with at least 10 equipment items covering Fantasy, Sci-Fi, and Cyberpunk themes
+   - Create src/data/users.ts with 5 user profiles with different titles
+   - Create src/data/api.ts with mock API functions: fetchFeed, fetchEquipmentById, fetchEquipmentList, fetchUserProfile, searchEquipment
+   - Include appropriate delays to simulate network requests
+
+4. State Management
+   - Create src/store/inventory.ts using Zustand for inventory management (owned items, saved items, toggle functions)
+
+5. UI Components
+   - Create src/lib/utils.ts with cn utility for class merging
+   - Create shadcn-inspired UI primitives in src/components/ui/: Button, Card, Badge, Input, Textarea, Tabs
+   - Create src/components/Modal.tsx for modal dialogs
+   - Create src/components/RatingBar.tsx with optimistic voting logic (mutually exclusive upvote/downvote)
+   - Create src/components/RarityBadge.tsx for displaying item rarity
+
+6. Layout Implementation
+   - Create src/layout/AppLayout.tsx with:
+     * Sticky top navbar with **clickable logo/brand that navigates to '/'**
+     * Category menu with filter chips
+     * Expandable search bar with instant suggestions
+     * Desktop: dual-column layout with sidebar containing trending tags and hot builds
+     * Mobile: bottom navigation bar
+     * Desktop: floating "Back to Top" button
+   - Set up React Router outlet for page content
+
+7. Feature Pages
+   - Create src/features/feed/FeedPage.tsx:
+     * Tab navigation for Trending, New Gear, Meta Builds
+     * Infinite scroll using IntersectionObserver and TanStack Query
+     * Filter by category from layout context
+   - Create src/features/feed/EquipmentCard.tsx for feed item display
+   - Create src/features/equipment/EquipmentPage.tsx:
+     * Equipment header with rarity, type, level requirement
+     * Action buttons (Add to Collection, Save Gear, Share Build)
+     * Expandable lore section with "Read More" CSS transition
+     * Sortable review list (by Rating or Date)
+     * Stats panel
+     * Floating rating bar
+     * Build Creator modal with Markdown editor and live preview using remark
+   - Create src/features/search/SearchPage.tsx:
+     * Search input with instant suggestions
+     * Filter controls for Rarity, Element, Min Level, Class
+     * Sort options (Highest Stats, Most Recent)
+     * Keyword highlighting in results
+   - Create src/features/profile/ProfilePage.tsx:
+     * Profile header with banner, avatar, bio, stats
+     * Content tabs: My Inventory, Saved Gear, Published Guides, Followed Creators
+
+8. Routing Configuration
+   - Create src/router.tsx with routes: /, /equipment/:id, /search, /profile/:username
+   - Configure AppLayout as parent route with nested child routes
+
+9. Application Bootstrap
+   - Create src/main.tsx with React 18 root, QueryClientProvider, RouterProvider
+   - Create src/index.css with Tailwind directives and custom gaming theme styles
+   - Create index.html with proper meta tags and font imports (Inter, Rajdhani)
+
+10. Startup Script
+    - Create start.bat for Windows with pnpm install, automatic browser launch to http://localhost:5173, and pnpm dev
+
+11. Documentation
+    - Create README.md with:
+      * Project overview
+      * Feature implementation explanations (Optimistic Rating Update, Dynamic Equipment Filtering)
+      * Instructions to run start.bat
+      * Environment requirements (Node.js 18+, pnpm)
+
+**Output Specification**
+Generate a complete, working Vite React TypeScript project with the following file structure:
+- package.json, tsconfig.json, tsconfig.node.json, vite.config.ts
+- tailwind.config.cjs, postcss.config.cjs
+- index.html
+- src/index.css, src/main.tsx, src/types.ts, src/router.tsx
+- src/lib/utils.ts
+- src/store/inventory.ts
+- src/data/items.ts, src/data/users.ts, src/data/api.ts
+- src/components/ui/button.tsx, card.tsx, badge.tsx, input.tsx, textarea.tsx, tabs.tsx
+- src/components/Modal.tsx, RatingBar.tsx, RarityBadge.tsx
+- src/layout/AppLayout.tsx
+- src/features/feed/FeedPage.tsx, EquipmentCard.tsx
+- src/features/equipment/EquipmentPage.tsx
+- src/features/search/SearchPage.tsx
+- src/features/profile/ProfilePage.tsx
+- start.bat
+- README.md
+
+**Constraints & Preferences**
+- Code must be clean with intuitive naming (EquipmentCard, RarityBadge, useInventoryStore)
+- Include comments for complex logic (attribute calculation, state transitions)
+- Follow modular project structure (src/features/database, src/features/profile)
+- Gaming-themed aesthetic with dark color scheme
+- Smooth CSS transitions for expandable sections
+- All TypeScript must use strict mode with no implicit any
+- No usage of 'any' type allowed
+
+**Quality Gates**
+Verify the following success criteria:
+✓ Feed tab switching filters items correctly without page refresh
+✓ "Read More" on equipment lore expands smoothly with CSS transitions
+✓ Vote/Rating state updates instantly in the UI (Optimistic UI)
+✓ Desktop layout is centered and dual-column; Mobile displays functional bottom-nav
+✓ The search bar provides instant filtering suggestions as the user types
+✓ **Clicking the top-left logo/brand in the navbar navigates back to the homepage**
+
+**Critical Implementation Notes**
+- The top-left GameVault logo/brand must be implemented as a clickable button element that executes navigate('/') on click
+- Ensure the logo includes appropriate hover states and cursor pointer styling
+- Use React Router's useNavigate hook for navigation functionality
